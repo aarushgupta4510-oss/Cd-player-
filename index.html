@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Portrait CD Player — Aarush123</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Now Playing</title>
   <style>
     * {
       margin: 0;
@@ -11,85 +11,163 @@
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      height: 100%;
       background-color: #000000;
       color: #ffffff;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 28px 18px;
+      justify-content: center;
+      padding: 48px 28px;
+      position: relative;
     }
 
-    .top-bar {
-      width: 100%;
-      max-width: 420px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      letter-spacing: 1px;
-      color: #b8c4d0;
+    /* Subtle ambient glow behind the CD */
+    .ambient-glow {
+      position: absolute;
+      width: min(82vw, 440px);
+      height: min(82vw, 440px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+      filter: blur(28px);
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
     }
 
-    .cd-stage {
+    .stage {
+      position: relative;
+      z-index: 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 420px;
-      margin: 16px 0;
+      max-width: 520px;
+      gap: 44px;
+    }
+
+    /* Glossy 3D CD Disc */
+    .cd-wrapper {
+      position: relative;
+      width: min(76vw, 390px);
+      height: min(76vw, 390px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
     }
 
     .cd-disc {
       position: relative;
-      width: 290px;
-      height: 290px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       background:
         conic-gradient(
           from 0deg,
-          rgba(255, 110, 199, 0.55),
-          rgba(120, 220, 255, 0.55),
-          rgba(255, 230, 120, 0.55),
-          rgba(150, 255, 180, 0.55),
-          rgba(180, 140, 255, 0.55),
-          rgba(255, 110, 199, 0.55)
-        ),
-        radial-gradient(circle, #242933 0%, #11141a 55%, #07080b 100%);
-      box-shadow:
-        0 0 45px rgba(110, 210, 255, 0.22),
-        inset 0 0 18px rgba(255, 255, 255, 0.25);
-      border: 3px solid rgba(255, 255, 255, 0.22);
+          #161616 0deg,
+          #2c2c2c 28deg,
+          #5e81ac 48deg,
+          #a3be8c 62deg,
+          #d08770 76deg,
+          #242424 105deg,
+          #121212 180deg,
+          #2a2a2a 212deg,
+          #b48ead 230deg,
+          #88c0d0 248deg,
+          #ebcb8b 264deg,
+          #242424 295deg,
+          #161616 360deg
+        );
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: spin 7s linear infinite;
+      animation: spin 10s linear infinite;
       animation-play-state: paused;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85);
     }
 
     .cd-disc.playing {
       animation-play-state: running;
     }
 
-    .album-cover {
-      width: 138px;
-      height: 138px;
+    /* Fine circular groove sheen */
+    .cd-disc::before {
+      content: "";
+      position: absolute;
+      inset: 0;
       border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #0b0d12;
-      z-index: 2;
+      background: repeating-radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      pointer-events: none;
     }
 
+    /* Glossy light sweep across the disc */
+    .cd-gloss {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.0) 38%,
+        rgba(255, 255, 255, 0.0) 62%,
+        rgba(255, 255, 255, 0.12) 100%
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Inner plastic ring around cover art */
+    .cover-ring {
+      position: relative;
+      width: 50%;
+      height: 50%;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.28), rgba(20,20,20,0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.85);
+    }
+
+    .album-cover {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #111111;
+      transition: opacity 0.5s ease;
+    }
+
+    /* Spindle hole in exact center */
     .center-hole {
       position: absolute;
-      width: 30px;
-      height: 30px;
+      width: 11%;
+      height: 11%;
       border-radius: 50%;
-      background: #000000;
-      border: 3px solid #cfd8e3;
+      background-color: #000000;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95);
       z-index: 3;
     }
 
@@ -98,153 +176,149 @@
       to { transform: rotate(360deg); }
     }
 
-    .track-box {
-      width: 100%;
-      max-width: 420px;
+    /* Minimal Track Typography */
+    .track-info {
       text-align: center;
+      width: 100%;
+      padding: 0 12px;
     }
 
     .track-title {
-      font-size: 24px;
-      font-weight: 700;
-      color: #4da6ff;
-      margin-bottom: 6px;
+      font-size: clamp(22px, 5.4vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      line-height: 1.2;
+      margin-bottom: 10px;
       word-break: break-word;
     }
 
     .track-artist {
-      font-size: 15px;
-      color: #cbd5e1;
-      margin-bottom: 10px;
-    }
-
-    .status-text {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 16px;
-    }
-
-    .controls {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    button, label.btn {
-      background: #141923;
-      color: #ffffff;
-      border: 1px solid #2b3548;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    input[type="file"] {
-      display: none;
+      font-size: clamp(14px, 3.4vw, 19px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
     }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <span>NOW PLAYING</span>
-    <span>AARUSH123 • CD</span>
-  </div>
+  <div class="ambient-glow"></div>
 
-  <div class="cd-stage">
-    <div class="cd-disc" id="cdDisc">
-      <img
-        id="coverImg"
-        class="album-cover"
-        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%231e293b'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='%23e2e8f0' font-size='20' font-family='sans-serif'%3ECOVER%3C/text%3E%3C/svg%3E"
-        alt="Album Cover"
-      />
-      <div class="center-hole"></div>
+  <main class="stage">
+    <div class="cd-wrapper">
+      <div class="cd-disc" id="cdDisc">
+        <div class="cover-ring">
+          <img
+            id="coverImg"
+            class="album-cover"
+            alt="Album Cover"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23121212'/%3E%3C/svg%3E"
+          />
+        </div>
+        <div class="center-hole"></div>
+      </div>
+      <div class="cd-gloss"></div>
     </div>
-  </div>
 
-  <div class="track-box">
-    <div class="track-title" id="titleText">WAITING FOR TRACK</div>
-    <div class="track-artist" id="artistText">Play a song on Spotify</div>
-    <div class="status-text" id="statusText">ListenBrainz se connect ho raha hai...</div>
-    <div class="controls">
-      <button id="refreshBtn" type="button">Refresh Now</button>
-      <label class="btn" for="coverInput">Custom Cover</label>
-      <input id="coverInput" type="file" accept="image/*" />
+    <div class="track-info">
+      <div class="track-title" id="titleText">Ready</div>
+      <div class="track-artist" id="artistText">Awaiting Playback</div>
     </div>
-  </div>
+  </main>
 
   <script>
     const USERNAME = "Aarush123";
-
-    const DEFAULT_COVER =
-      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%231e293b'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='%23e2e8f0' font-size='20' font-family='sans-serif'%3ECOVER%3C/text%3E%3C/svg%3E";
+    const FALLBACK_COVER =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23121212'/%3E%3C/svg%3E";
 
     const cdDisc = document.getElementById("cdDisc");
     const titleText = document.getElementById("titleText");
     const artistText = document.getElementById("artistText");
-    const statusText = document.getElementById("statusText");
     const coverImg = document.getElementById("coverImg");
-    const refreshBtn = document.getElementById("refreshBtn");
-    const coverInput = document.getElementById("coverInput");
 
-    let manualCoverDataUrl = null;
+    let lastTrackKey = "";
 
-    function getCoverFromPayload(listen) {
-      if (manualCoverDataUrl) return manualCoverDataUrl;
+    async function fetchITunesCover(title, artist) {
+      try {
+        const query = encodeURIComponent(`${title} ${artist}`);
+        const res = await fetch(`https://itunes.apple.com/search?term=${query}&entity=song&limit=1`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const art = data?.results?.[0]?.artworkUrl100;
+        if (art) {
+          return art.replace("100x100bb", "600x600bb");
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function verifyImage(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = url;
+      });
+    }
+
+    async function resolveCoverArt(listen, title, artist) {
       const meta = listen?.track_metadata || {};
       const additional = meta.additional_info || {};
       const caaId = additional.caa_release_mbid || meta.release_mbid;
+
+      // 1. Try Cover Art Archive from ListenBrainz metadata
       if (caaId) {
-        return `https://coverartarchive.org/release/${caaId}/front-500`;
+        const caaUrl = `https://coverartarchive.org/release/${caaId}/front-500`;
+        const ok = await verifyImage(caaUrl);
+        if (ok) return caaUrl;
       }
-      return DEFAULT_COVER;
+
+      // 2. Fallback to iTunes Search API for high-res album art
+      const itunesUrl = await fetchITunesCover(title, artist);
+      if (itunesUrl) return itunesUrl;
+
+      // 3. Minimal dark fallback
+      return FALLBACK_COVER;
     }
 
-    async function loadListenBrainz() {
+    async function updateNowPlaying() {
       try {
-        statusText.textContent = "ListenBrainz check ho raha hai...";
         const url = `https://api.listenbrainz.org/1/user/${encodeURIComponent(USERNAME)}/playing-now`;
         const res = await fetch(url);
-        if (!res.ok) throw new Error("Network response not ok");
+        if (!res.ok) return;
         const data = await res.json();
 
         const listens = data?.payload?.listens || [];
-        if (listens.length > 0 && data?.payload?.playing_now) {
+        const isPlaying = Boolean(data?.payload?.playing_now && listens.length > 0);
+
+        if (isPlaying) {
           const current = listens[0];
           const meta = current.track_metadata || {};
-          titleText.textContent = meta.track_name || "Unknown Track";
-          artistText.textContent = meta.artist_name || "Unknown Artist";
-          coverImg.src = getCoverFromPayload(current);
+          const title = meta.track_name || "Unknown Track";
+          const artist = meta.artist_name || "Unknown Artist";
+          const trackKey = `${title}__${artist}`;
+
           cdDisc.classList.add("playing");
-          statusText.textContent = "Live playing (ListenBrainz)";
+
+          if (trackKey !== lastTrackKey) {
+            lastTrackKey = trackKey;
+            titleText.textContent = title;
+            artistText.textContent = artist;
+
+            const newCover = await resolveCoverArt(current, title, artist);
+            coverImg.src = newCover;
+          }
         } else {
           cdDisc.classList.remove("playing");
-          statusText.textContent = "Abhi koi live track nahi chal raha";
         }
-      } catch (err) {
-        console.error(err);
-        cdDisc.classList.remove("playing");
-        statusText.textContent = "Track fetch karne mein dikkat aayi";
+      } catch (_) {
+        // Silent fail so wall display stays clean
       }
     }
 
-    coverInput.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        manualCoverDataUrl = reader.result;
-        coverImg.src = manualCoverDataUrl;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    refreshBtn.addEventListener("click", loadListenBrainz);
-
-    loadListenBrainz();
-    setInterval(loadListenBrainz, 5000);
+    updateNowPlaying();
+    setInterval(updateNowPlaying, 5000);
   </script>
 </body>
 </html>
