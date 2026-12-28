@@ -22,6 +22,8 @@
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     body {
@@ -109,6 +111,12 @@
         0 30px 75px rgba(0, 0, 0, 0.95),
         0 0 0 1px rgba(255, 255, 255, 0.14),
         inset 0 0 2px rgba(255, 255, 255, 0.35);
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .cd-wrapper:active {
+      cursor: grabbing;
     }
 
     .cd-disc {
@@ -136,15 +144,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: spin 10s linear infinite;
-      animation-play-state: paused;
       box-shadow:
         inset 0 0 0 2px rgba(255, 255, 255, 0.12),
         inset 0 0 28px rgba(0, 0, 0, 0.88);
-    }
-
-    .cd-disc.playing {
-      animation-play-state: running;
+      will-change: transform;
     }
 
     /* Fine circular groove sheen + outer polycarbonate lip */
@@ -200,6 +203,7 @@
       object-fit: cover;
       background-color: #111111;
       transition: opacity 0.5s ease;
+      pointer-events: none;
     }
 
     .center-hole {
@@ -211,11 +215,6 @@
       border: 3px solid rgba(255, 255, 255, 0.25);
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95);
       z-index: 3;
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
     }
 
     .track-info {
@@ -259,7 +258,7 @@
   <div class="ambient-glow"></div>
 
   <main class="stage">
-    <div class="cd-wrapper">
+    <div class="cd-wrapper" id="cdWrapper">
       <div class="cd-disc" id="cdDisc">
         <div class="cover-ring">
           <img
@@ -285,6 +284,7 @@
     const FALLBACK_COVER =
       "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23121212'/%3E%3C/svg%3E";
 
+    const cdWrapper = document.getElementById("cdWrapper");
     const cdDisc = document.getElementById("cdDisc");
     const titleText = document.getElementById("titleText");
     const artistText = document.getElementById("artistText");
@@ -293,10 +293,79 @@
     const fullscreenLabel = document.getElementById("fullscreenLabel");
 
     let lastTrackKey = "";
+    let isTrackPlaying = false;
 
-    function setSpinning(shouldSpin) {
-      cdDisc.classList.toggle("playing", Boolean(shouldSpin));
+    // Smooth angle & physics state (degrees and deg/ms)
+    let angle = 0;
+    let angularVelocity = 0;
+    let isDragging = false;
+    let prevPointerAngle = 0;
+    let lastFrameTime = performance.now();
+
+    const AUTO_SPIN_DEG_PER_SEC = 36; // 1 full turn every 10 seconds
+
+    function getPointerAngle(clientX, clientY) {
+      const rect = cdWrapper.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
     }
+
+    function normalizeDelta(delta) {
+      while (delta > 180) delta -= 360;
+      while (delta < -180) delta += 360;
+      return delta;
+    }
+
+    cdWrapper.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      angularVelocity = 0;
+      prevPointerAngle = getPointerAngle(e.clientX, e.clientY);
+      cdWrapper.setPointerCapture(e.pointerId);
+    });
+
+    cdWrapper.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const currentAngle = getPointerAngle(e.clientX, e.clientY);
+      const delta = normalizeDelta(currentAngle - prevPointerAngle);
+      angle += delta;
+      angularVelocity = delta * 4; // flick momentum
+      prevPointerAngle = currentAngle;
+      cdDisc.style.transform = `rotate(${angle}deg)`;
+    });
+
+    function stopDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      if (e && cdWrapper.hasPointerCapture && cdWrapper.hasPointerCapture(e.pointerId)) {
+        cdWrapper.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    cdWrapper.addEventListener("pointerup", stopDrag);
+    cdWrapper.addEventListener("pointercancel", stopDrag);
+
+    function animateDisc(now) {
+      const dtSec = Math.min((now - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = now;
+
+      if (!isDragging) {
+        if (Math.abs(angularVelocity) > 0.2) {
+          angle += angularVelocity * dtSec * 12;
+          angularVelocity *= Math.pow(0.08, dtSec); // smooth natural slowdown
+        } else {
+          angularVelocity = 0;
+          if (isTrackPlaying) {
+            angle += AUTO_SPIN_DEG_PER_SEC * dtSec;
+          }
+        }
+        cdDisc.style.transform = `rotate(${angle}deg)`;
+      }
+
+      requestAnimationFrame(animateDisc);
+    }
+
+    requestAnimationFrame(animateDisc);
 
     function syncFullscreenLabel() {
       const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
@@ -380,7 +449,7 @@
         const hasPlayingNow = Boolean(data?.payload?.playing_now === true && listens.length > 0);
 
         if (!hasPlayingNow) {
-          setSpinning(false);
+          isTrackPlaying = false;
           return;
         }
 
@@ -390,7 +459,7 @@
         const artist = meta.artist_name || "Unknown Artist";
         const trackKey = `${title}__${artist}`;
 
-        setSpinning(true);
+        isTrackPlaying = true;
 
         if (trackKey !== lastTrackKey) {
           lastTrackKey = trackKey;
