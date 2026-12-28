@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Now Playing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
@@ -16,7 +19,7 @@
       height: 100%;
       background-color: #000000;
       color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -30,17 +33,50 @@
       position: relative;
     }
 
-    /* Subtle ambient glow behind the CD */
+    .fullscreen-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(18, 18, 20, 0.72);
+      color: rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .fullscreen-btn:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      background: rgba(30, 30, 34, 0.9);
+    }
+
+    .fullscreen-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .ambient-glow {
       position: absolute;
       width: min(82vw, 440px);
       height: min(82vw, 440px);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0) 70%);
       filter: blur(28px);
       z-index: 0;
       pointer-events: none;
-      transition: opacity 1s ease;
     }
 
     .stage {
@@ -55,7 +91,6 @@
       gap: 44px;
     }
 
-    /* Glossy 3D CD Disc */
     .cd-wrapper {
       position: relative;
       width: min(76vw, 390px);
@@ -103,7 +138,6 @@
       animation-play-state: running;
     }
 
-    /* Fine circular groove sheen */
     .cd-disc::before {
       content: "";
       position: absolute;
@@ -119,7 +153,6 @@
       pointer-events: none;
     }
 
-    /* Glossy light sweep across the disc */
     .cd-gloss {
       position: absolute;
       inset: 0;
@@ -135,14 +168,13 @@
       z-index: 4;
     }
 
-    /* Inner plastic ring around cover art */
     .cover-ring {
       position: relative;
       width: 50%;
       height: 50%;
       border-radius: 50%;
       padding: 4px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.28), rgba(20,20,20,0.9));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(20, 20, 20, 0.9));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -159,7 +191,6 @@
       transition: opacity 0.5s ease;
     }
 
-    /* Spindle hole in exact center */
     .center-hole {
       position: absolute;
       width: 11%;
@@ -176,7 +207,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Minimal Track Typography */
     .track-info {
       text-align: center;
       width: 100%;
@@ -184,25 +214,42 @@
     }
 
     .track-title {
-      font-size: clamp(22px, 5.4vw, 34px);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(32px, 7.6vw, 48px);
       font-weight: 600;
-      letter-spacing: -0.02em;
-      color: #f8fafc;
-      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: #f5f5f7;
+      line-height: 1.12;
       margin-bottom: 10px;
       word-break: break-word;
     }
 
     .track-artist {
-      font-size: clamp(14px, 3.4vw, 19px);
-      font-weight: 400;
-      letter-spacing: 0.08em;
+      font-family: "Inter", sans-serif;
+      font-size: clamp(12px, 2.9vw, 15px);
+      font-weight: 300;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.58);
+      color: rgba(255, 255, 255, 0.56);
     }
   </style>
 </head>
 <body>
+  <button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Toggle Full Screen" title="Full Screen">
+    <svg id="expandIcon" viewBox="0 0 24 24">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+      <path d="M16 3h3a2 2 0 0 1 2 2v3" />
+      <path d="M8 21H5a2 2 0 0 1-2-2v-3" />
+      <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+    </svg>
+    <svg id="compressIcon" viewBox="0 0 24 24" style="display: none;">
+      <path d="M4 8V5h3" />
+      <path d="M20 8V5h-3" />
+      <path d="M4 16v3h3" />
+      <path d="M20 16v3h-3" />
+    </svg>
+  </button>
+
   <div class="ambient-glow"></div>
 
   <main class="stage">
@@ -229,6 +276,7 @@
 
   <script>
     const USERNAME = "Aarush123";
+    const STALE_PAUSE_MS = 35000;
     const FALLBACK_COVER =
       "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23121212'/%3E%3C/svg%3E";
 
@@ -236,8 +284,42 @@
     const titleText = document.getElementById("titleText");
     const artistText = document.getElementById("artistText");
     const coverImg = document.getElementById("coverImg");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const expandIcon = document.getElementById("expandIcon");
+    const compressIcon = document.getElementById("compressIcon");
 
     let lastTrackKey = "";
+    let lastChangedAt = 0;
+
+    function syncFullscreenIcon() {
+      const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      expandIcon.style.display = isFull ? "none" : "block";
+      compressIcon.style.display = isFull ? "block" : "none";
+    }
+
+    fullscreenBtn.addEventListener("click", async () => {
+      try {
+        const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (!isFull) {
+          const el = document.documentElement;
+          if (el.requestFullscreen) {
+            await el.requestFullscreen();
+          } else if (el.webkitRequestFullscreen) {
+            el.webkitRequestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        }
+      } catch (_) {}
+      syncFullscreenIcon();
+    });
+
+    document.addEventListener("fullscreenchange", syncFullscreenIcon);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenIcon);
 
     async function fetchITunesCover(title, artist) {
       try {
@@ -267,18 +349,15 @@
       const additional = meta.additional_info || {};
       const caaId = additional.caa_release_mbid || meta.release_mbid;
 
-      // 1. Try Cover Art Archive from ListenBrainz metadata
       if (caaId) {
         const caaUrl = `https://coverartarchive.org/release/${caaId}/front-500`;
         const ok = await verifyImage(caaUrl);
         if (ok) return caaUrl;
       }
 
-      // 2. Fallback to iTunes Search API for high-res album art
       const itunesUrl = await fetchITunesCover(title, artist);
       if (itunesUrl) return itunesUrl;
 
-      // 3. Minimal dark fallback
       return FALLBACK_COVER;
     }
 
@@ -286,34 +365,45 @@
       try {
         const url = `https://api.listenbrainz.org/1/user/${encodeURIComponent(USERNAME)}/playing-now`;
         const res = await fetch(url);
-        if (!res.ok) return;
+        if (!res.ok) {
+          cdDisc.classList.remove("playing");
+          return;
+        }
         const data = await res.json();
 
         const listens = data?.payload?.listens || [];
-        const isPlaying = Boolean(data?.payload?.playing_now && listens.length > 0);
+        const hasPlayingNow = Boolean(data?.payload?.playing_now && listens.length > 0);
 
-        if (isPlaying) {
-          const current = listens[0];
-          const meta = current.track_metadata || {};
-          const title = meta.track_name || "Unknown Track";
-          const artist = meta.artist_name || "Unknown Artist";
-          const trackKey = `${title}__${artist}`;
-
-          cdDisc.classList.add("playing");
-
-          if (trackKey !== lastTrackKey) {
-            lastTrackKey = trackKey;
-            titleText.textContent = title;
-            artistText.textContent = artist;
-
-            const newCover = await resolveCoverArt(current, title, artist);
-            coverImg.src = newCover;
-          }
-        } else {
+        if (!hasPlayingNow) {
           cdDisc.classList.remove("playing");
+          return;
+        }
+
+        const current = listens[0];
+        const meta = current.track_metadata || {};
+        const title = meta.track_name || "Unknown Track";
+        const artist = meta.artist_name || "Unknown Artist";
+        const trackKey = `${title}__${artist}`;
+        const now = Date.now();
+
+        if (trackKey !== lastTrackKey) {
+          lastTrackKey = trackKey;
+          lastChangedAt = now;
+          titleText.textContent = title;
+          artistText.textContent = artist;
+
+          const newCover = await resolveCoverArt(current, title, artist);
+          coverImg.src = newCover;
+          cdDisc.classList.add("playing");
+        } else {
+          if (now - lastChangedAt > STALE_PAUSE_MS) {
+            cdDisc.classList.remove("playing");
+          } else {
+            cdDisc.classList.add("playing");
+          }
         }
       } catch (_) {
-        // Silent fail so wall display stays clean
+        cdDisc.classList.remove("playing");
       }
     }
 
