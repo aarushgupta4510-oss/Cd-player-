@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Now Playing — Frost Edition</title>
+  <title>Now Playing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
@@ -17,8 +17,8 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #b4d8f0;
-      color: #18374d;
+      background-color: #000000;
+      color: #ffffff;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
@@ -33,11 +33,6 @@
       justify-content: center;
       padding: 16px 12px;
       position: relative;
-      /* Keep 1000053778.jpg in the same folder as this index.html */
-      background-image: url("1000053778.jpg");
-      background-size: cover;
-      background-position: center bottom;
-      background-repeat: no-repeat;
     }
 
     .fullscreen-btn {
@@ -45,23 +40,19 @@
       top: 14px;
       right: 14px;
       z-index: 999;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(40, 88, 122, 0.25);
-      background: rgba(255, 255, 255, 0.62);
-      color: #1c415c;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(14, 14, 18, 0.78);
+      color: rgba(255, 255, 255, 0.78);
       font-family: "Inter", sans-serif;
       font-size: 9.5px;
-      font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 2px 10px rgba(32, 74, 106, 0.1);
     }
 
     .fullscreen-btn svg {
@@ -80,8 +71,8 @@
       width: min(140vw, 760px);
       height: min(140vw, 760px);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.52) 0%, rgba(180, 218, 244, 0.16) 46%, rgba(255, 255, 255, 0) 74%);
-      filter: blur(34px);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+      filter: blur(36px);
       z-index: 0;
       pointer-events: none;
     }
@@ -98,7 +89,7 @@
       gap: 20px;
     }
 
-    /* Pearl-white & frosted ice rim matching the winter scene */
+    /* Realistic outer edge bevel + metallic rim (extra-large CD) */
     .cd-wrapper {
       position: relative;
       width: min(136vw, 720px);
@@ -107,20 +98,19 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      padding: 4px;
+      padding: 3px;
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.95) 0%,
-        rgba(176, 216, 238, 0.85) 26%,
-        rgba(96, 148, 178, 0.72) 52%,
-        rgba(198, 228, 245, 0.88) 78%,
-        rgba(255, 255, 255, 0.95) 100%
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(180, 190, 205, 0.18) 22%,
+        rgba(20, 22, 26, 0.95) 50%,
+        rgba(210, 225, 245, 0.28) 78%,
+        rgba(255, 255, 255, 0.45) 100%
       );
       box-shadow:
-        0 26px 64px rgba(34, 78, 110, 0.28),
-        0 6px 20px rgba(42, 92, 128, 0.16),
-        0 0 0 1px rgba(255, 255, 255, 0.75),
-        inset 0 0 4px rgba(255, 255, 255, 0.9);
+        0 30px 75px rgba(0, 0, 0, 0.95),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 0 2px rgba(255, 255, 255, 0.35);
       touch-action: none;
       cursor: grab;
     }
@@ -129,7 +119,6 @@
       cursor: grabbing;
     }
 
-    /* Soft frosted ice-blue, pine-teal & silver sheen matched to the image */
     .cd-disc {
       position: relative;
       width: 100%;
@@ -138,30 +127,30 @@
       background:
         conic-gradient(
           from 0deg,
-          #d8ecf8 0deg,
-          #9ac2dc 26deg,
-          #6fa4bf 48deg,
-          #82b7be 64deg,
-          #f2f9fd 82deg,
-          #b8d8ea 108deg,
-          #5e90af 142deg,
-          #cfe6f5 180deg,
-          #92bdd6 212deg,
-          #72a5b8 232deg,
-          #e8f4fb 262deg,
-          #aacce0 296deg,
-          #74a4c0 330deg,
-          #d8ecf8 360deg
+          #161616 0deg,
+          #2c2c2c 28deg,
+          #5e81ac 48deg,
+          #a3be8c 62deg,
+          #d08770 76deg,
+          #242424 105deg,
+          #121212 180deg,
+          #2a2a2a 212deg,
+          #b48ead 230deg,
+          #88c0d0 248deg,
+          #ebcb8b 264deg,
+          #242424 295deg,
+          #161616 360deg
         );
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow:
-        inset 0 0 0 2px rgba(255, 255, 255, 0.6),
-        inset 0 0 32px rgba(46, 94, 126, 0.26);
+        inset 0 0 0 2px rgba(255, 255, 255, 0.12),
+        inset 0 0 28px rgba(0, 0, 0, 0.88);
       will-change: transform;
     }
 
+    /* Fine circular groove sheen + outer polycarbonate lip */
     .cd-disc::before {
       content: "";
       position: absolute;
@@ -169,25 +158,25 @@
       border-radius: 50%;
       background: repeating-radial-gradient(
         circle at center,
-        rgba(255, 255, 255, 0.14) 0px,
-        rgba(255, 255, 255, 0.14) 1px,
+        rgba(255, 255, 255, 0.035) 0px,
+        rgba(255, 255, 255, 0.035) 1px,
         transparent 1px,
         transparent 4px
       );
-      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.05);
       pointer-events: none;
     }
 
     .cd-gloss {
       position: absolute;
-      inset: 4px;
+      inset: 3px;
       border-radius: 50%;
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.18) 0%,
         rgba(255, 255, 255, 0.0) 38%,
         rgba(255, 255, 255, 0.0) 62%,
-        rgba(255, 255, 255, 0.28) 100%
+        rgba(255, 255, 255, 0.13) 100%
       );
       pointer-events: none;
       z-index: 4;
@@ -199,12 +188,12 @@
       height: 50%;
       border-radius: 50%;
       padding: 4px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(140, 188, 214, 0.85));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(20, 20, 20, 0.9));
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 2;
-      box-shadow: 0 8px 24px rgba(34, 78, 110, 0.24);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.85);
     }
 
     .album-cover {
@@ -212,7 +201,7 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background-color: #d8ecf8;
+      background-color: #111111;
       transition: opacity 0.5s ease;
       pointer-events: none;
     }
@@ -222,9 +211,9 @@
       width: 11%;
       height: 11%;
       border-radius: 50%;
-      background-color: #b8d9ef;
-      border: 3px solid rgba(255, 255, 255, 0.82);
-      box-shadow: inset 0 2px 6px rgba(34, 78, 110, 0.28);
+      background-color: #000000;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95);
       z-index: 3;
     }
 
@@ -236,24 +225,22 @@
 
     .track-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(34px, 8vw, 52px);
-      font-weight: 700;
+      font-size: clamp(34px, 8vw, 50px);
+      font-weight: 600;
       letter-spacing: 0.01em;
-      color: #16364c;
+      color: #f5f5f7;
       line-height: 1.12;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       word-break: break-word;
-      text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
     }
 
     .track-artist {
       font-family: "Inter", sans-serif;
-      font-size: clamp(12px, 2.9vw, 14px);
-      font-weight: 500;
+      font-size: clamp(12px, 2.9vw, 15px);
+      font-weight: 300;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(34, 78, 108, 0.78);
-      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.56);
     }
   </style>
 </head>
@@ -278,7 +265,7 @@
             id="coverImg"
             class="album-cover"
             alt="Album Cover"
-            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23d8ecf8'/%3E%3C/svg%3E"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23121212'/%3E%3C/svg%3E"
           />
         </div>
         <div class="center-hole"></div>
@@ -295,7 +282,7 @@
   <script>
     const USERNAME = "Aarush123";
     const FALLBACK_COVER =
-      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23d8ecf8'/%3E%3C/svg%3E";
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23121212'/%3E%3C/svg%3E";
 
     const cdWrapper = document.getElementById("cdWrapper");
     const cdDisc = document.getElementById("cdDisc");
@@ -308,13 +295,14 @@
     let lastTrackKey = "";
     let isTrackPlaying = false;
 
+    // Smooth angle & physics state (degrees and deg/ms)
     let angle = 0;
-    let flickVelocity = 0;
+    let angularVelocity = 0;
     let isDragging = false;
     let prevPointerAngle = 0;
     let lastFrameTime = performance.now();
 
-    const AUTO_SPIN_DEG_PER_SEC = 36;
+    const AUTO_SPIN_DEG_PER_SEC = 36; // 1 full turn every 10 seconds
 
     function getPointerAngle(clientX, clientY) {
       const rect = cdWrapper.getBoundingClientRect();
@@ -331,7 +319,7 @@
 
     cdWrapper.addEventListener("pointerdown", (e) => {
       isDragging = true;
-      flickVelocity = 0;
+      angularVelocity = 0;
       prevPointerAngle = getPointerAngle(e.clientX, e.clientY);
       cdWrapper.setPointerCapture(e.pointerId);
     });
@@ -341,7 +329,7 @@
       const currentAngle = getPointerAngle(e.clientX, e.clientY);
       const delta = normalizeDelta(currentAngle - prevPointerAngle);
       angle += delta;
-      flickVelocity = delta * 24;
+      angularVelocity = delta * 4; // flick momentum
       prevPointerAngle = currentAngle;
       cdDisc.style.transform = `rotate(${angle}deg)`;
     });
@@ -362,17 +350,15 @@
       lastFrameTime = now;
 
       if (!isDragging) {
-        if (Math.abs(flickVelocity) > 0.5) {
-          angle += flickVelocity * dtSec;
-          flickVelocity *= Math.pow(0.15, dtSec);
+        if (Math.abs(angularVelocity) > 0.2) {
+          angle += angularVelocity * dtSec * 12;
+          angularVelocity *= Math.pow(0.08, dtSec); // smooth natural slowdown
         } else {
-          flickVelocity = 0;
+          angularVelocity = 0;
+          if (isTrackPlaying) {
+            angle += AUTO_SPIN_DEG_PER_SEC * dtSec;
+          }
         }
-
-        if (isTrackPlaying) {
-          angle += AUTO_SPIN_DEG_PER_SEC * dtSec;
-        }
-
         cdDisc.style.transform = `rotate(${angle}deg)`;
       }
 
