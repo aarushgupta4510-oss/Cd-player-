@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Now Playing — New Year Edition</title>
+  <title>Now Playing — Frost Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
@@ -17,8 +17,8 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #060913;
-      color: #ffffff;
+      background-color: #b4d8f0;
+      color: #18374d;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
@@ -33,17 +33,11 @@
       justify-content: center;
       padding: 16px 12px;
       position: relative;
-      background:
-        radial-gradient(circle at 50% 38%, rgba(34, 56, 108, 0.34) 0%, rgba(10, 16, 34, 0.72) 52%, #04060d 100%);
-    }
-
-    .board-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
+      /* Keep 1000053778.jpg in the same folder as this index.html */
+      background-image: url("1000053778.jpg");
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
     }
 
     .fullscreen-btn {
@@ -51,13 +45,14 @@
       top: 14px;
       right: 14px;
       z-index: 999;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(214, 228, 255, 0.22);
-      background: rgba(10, 15, 30, 0.78);
-      color: rgba(235, 242, 255, 0.85);
+      border: 1px solid rgba(40, 88, 122, 0.25);
+      background: rgba(255, 255, 255, 0.62);
+      color: #1c415c;
       font-family: "Inter", sans-serif;
       font-size: 9.5px;
+      font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       display: inline-flex;
@@ -65,6 +60,8 @@
       gap: 5px;
       cursor: pointer;
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(32, 74, 106, 0.1);
     }
 
     .fullscreen-btn svg {
@@ -83,15 +80,15 @@
       width: min(140vw, 760px);
       height: min(140vw, 760px);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(135, 178, 255, 0.14) 0%, rgba(255, 214, 130, 0.05) 42%, rgba(0, 0, 0, 0) 72%);
-      filter: blur(36px);
-      z-index: 1;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.52) 0%, rgba(180, 218, 244, 0.16) 46%, rgba(255, 255, 255, 0) 74%);
+      filter: blur(34px);
+      z-index: 0;
       pointer-events: none;
     }
 
     .stage {
       position: relative;
-      z-index: 2;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -101,6 +98,7 @@
       gap: 20px;
     }
 
+    /* Pearl-white & frosted ice rim matching the winter scene */
     .cd-wrapper {
       position: relative;
       width: min(136vw, 720px);
@@ -109,20 +107,20 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      padding: 3px;
+      padding: 4px;
       background: linear-gradient(
         135deg,
-        rgba(235, 244, 255, 0.52) 0%,
-        rgba(155, 185, 230, 0.22) 24%,
-        rgba(15, 22, 38, 0.96) 52%,
-        rgba(220, 232, 255, 0.34) 78%,
-        rgba(245, 250, 255, 0.52) 100%
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(176, 216, 238, 0.85) 26%,
+        rgba(96, 148, 178, 0.72) 52%,
+        rgba(198, 228, 245, 0.88) 78%,
+        rgba(255, 255, 255, 0.95) 100%
       );
       box-shadow:
-        0 30px 75px rgba(0, 0, 0, 0.95),
-        0 0 42px rgba(120, 165, 255, 0.12),
-        0 0 0 1px rgba(225, 238, 255, 0.16),
-        inset 0 0 2px rgba(255, 255, 255, 0.38);
+        0 26px 64px rgba(34, 78, 110, 0.28),
+        0 6px 20px rgba(42, 92, 128, 0.16),
+        0 0 0 1px rgba(255, 255, 255, 0.75),
+        inset 0 0 4px rgba(255, 255, 255, 0.9);
       touch-action: none;
       cursor: grab;
     }
@@ -131,6 +129,7 @@
       cursor: grabbing;
     }
 
+    /* Soft frosted ice-blue, pine-teal & silver sheen matched to the image */
     .cd-disc {
       position: relative;
       width: 100%;
@@ -139,26 +138,27 @@
       background:
         conic-gradient(
           from 0deg,
-          #121722 0deg,
-          #253044 28deg,
-          #6b8ec4 48deg,
-          #9db8dc 62deg,
-          #c8d6ea 76deg,
-          #1c2434 105deg,
-          #0e131d 180deg,
-          #242e42 212deg,
-          #8faad4 230deg,
-          #7aa2cf 248deg,
-          #dce7f7 264deg,
-          #1b2333 295deg,
-          #121722 360deg
+          #d8ecf8 0deg,
+          #9ac2dc 26deg,
+          #6fa4bf 48deg,
+          #82b7be 64deg,
+          #f2f9fd 82deg,
+          #b8d8ea 108deg,
+          #5e90af 142deg,
+          #cfe6f5 180deg,
+          #92bdd6 212deg,
+          #72a5b8 232deg,
+          #e8f4fb 262deg,
+          #aacce0 296deg,
+          #74a4c0 330deg,
+          #d8ecf8 360deg
         );
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow:
-        inset 0 0 0 2px rgba(220, 235, 255, 0.14),
-        inset 0 0 28px rgba(0, 0, 0, 0.88);
+        inset 0 0 0 2px rgba(255, 255, 255, 0.6),
+        inset 0 0 32px rgba(46, 94, 126, 0.26);
       will-change: transform;
     }
 
@@ -169,35 +169,25 @@
       border-radius: 50%;
       background: repeating-radial-gradient(
         circle at center,
-        rgba(255, 255, 255, 0.038) 0px,
-        rgba(255, 255, 255, 0.038) 1px,
+        rgba(255, 255, 255, 0.14) 0px,
+        rgba(255, 255, 255, 0.14) 1px,
         transparent 1px,
         transparent 4px
       );
-      box-shadow: inset 0 0 0 6px rgba(220, 235, 255, 0.06);
+      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.25);
       pointer-events: none;
-    }
-
-    .cd-snow-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 3;
     }
 
     .cd-gloss {
       position: absolute;
-      inset: 3px;
+      inset: 4px;
       border-radius: 50%;
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.42) 0%,
         rgba(255, 255, 255, 0.0) 38%,
         rgba(255, 255, 255, 0.0) 62%,
-        rgba(215, 232, 255, 0.14) 100%
+        rgba(255, 255, 255, 0.28) 100%
       );
       pointer-events: none;
       z-index: 4;
@@ -209,12 +199,12 @@
       height: 50%;
       border-radius: 50%;
       padding: 4px;
-      background: linear-gradient(145deg, rgba(235, 244, 255, 0.34), rgba(16, 22, 36, 0.92));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(140, 188, 214, 0.85));
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 2;
-      box-shadow: 0 0 18px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 8px 24px rgba(34, 78, 110, 0.24);
     }
 
     .album-cover {
@@ -222,7 +212,7 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background-color: #0e131d;
+      background-color: #d8ecf8;
       transition: opacity 0.5s ease;
       pointer-events: none;
     }
@@ -232,9 +222,9 @@
       width: 11%;
       height: 11%;
       border-radius: 50%;
-      background-color: #050811;
-      border: 3px solid rgba(220, 235, 255, 0.28);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95);
+      background-color: #b8d9ef;
+      border: 3px solid rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 2px 6px rgba(34, 78, 110, 0.28);
       z-index: 3;
     }
 
@@ -246,28 +236,28 @@
 
     .track-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(34px, 8vw, 50px);
-      font-weight: 600;
+      font-size: clamp(34px, 8vw, 52px);
+      font-weight: 700;
       letter-spacing: 0.01em;
-      color: #f4f7fc;
+      color: #16364c;
       line-height: 1.12;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       word-break: break-word;
+      text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
     }
 
     .track-artist {
       font-family: "Inter", sans-serif;
-      font-size: clamp(12px, 2.9vw, 15px);
-      font-weight: 300;
+      font-size: clamp(12px, 2.9vw, 14px);
+      font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(215, 228, 250, 0.62);
+      color: rgba(34, 78, 108, 0.78);
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
     }
   </style>
 </head>
 <body>
-  <canvas class="board-canvas" id="boardCanvas"></canvas>
-
   <button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Toggle Full Screen">
     <svg viewBox="0 0 24 24">
       <path d="M8 3H5a2 2 0 0 0-2 2v3" />
@@ -288,17 +278,16 @@
             id="coverImg"
             class="album-cover"
             alt="Album Cover"
-            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%230e131d'/%3E%3C/svg%3E"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23d8ecf8'/%3E%3C/svg%3E"
           />
         </div>
         <div class="center-hole"></div>
-        <canvas class="cd-snow-layer" id="cdSnowCanvas"></canvas>
       </div>
       <div class="cd-gloss"></div>
     </div>
 
     <div class="track-info">
-      <div class="track-title" id="titleText">Happy New Year</div>
+      <div class="track-title" id="titleText">Ready</div>
       <div class="track-artist" id="artistText">Awaiting Playback</div>
     </div>
   </main>
@@ -306,91 +295,26 @@
   <script>
     const USERNAME = "Aarush123";
     const FALLBACK_COVER =
-      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%230e131d'/%3E%3C/svg%3E";
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23d8ecf8'/%3E%3C/svg%3E";
 
     const cdWrapper = document.getElementById("cdWrapper");
     const cdDisc = document.getElementById("cdDisc");
-    const cdSnowCanvas = document.getElementById("cdSnowCanvas");
-    const boardCanvas = document.getElementById("boardCanvas");
     const titleText = document.getElementById("titleText");
     const artistText = document.getElementById("artistText");
     const coverImg = document.getElementById("coverImg");
     const fullscreenBtn = document.getElementById("fullscreenBtn");
     const fullscreenLabel = document.getElementById("fullscreenLabel");
 
-    const cdSnowCtx = cdSnowCanvas.getContext("2d");
-    const boardCtx = boardCanvas.getContext("2d");
-
     let lastTrackKey = "";
     let isTrackPlaying = false;
 
-    // Disc rotation & physics state
     let angle = 0;
-    let angularVelocityDegPerSec = 0;
+    let flickVelocity = 0;
     let isDragging = false;
     let prevPointerAngle = 0;
     let lastFrameTime = performance.now();
 
     const AUTO_SPIN_DEG_PER_SEC = 36;
-
-    // Snow resting on the CD (polar coordinates relative to CD center)
-    const CD_SNOW_COUNT = 54;
-    const cdSnowflakes = [];
-    // Snow flung onto the board behind the CD
-    const flungSnowflakes = [];
-    // Soft New Year twinkles on the board
-    const twinkles = [];
-
-    function resizeCanvases() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      boardCanvas.width = Math.floor(window.innerWidth * dpr);
-      boardCanvas.height = Math.floor(window.innerHeight * dpr);
-      boardCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const size = cdDisc.clientWidth || 400;
-      cdSnowCanvas.width = Math.floor(size * dpr);
-      cdSnowCanvas.height = Math.floor(size * dpr);
-      cdSnowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function createCdSnowflake() {
-      // Place mostly on the outer CD ring outside the center album cover (~0.26 to 0.47 of radius)
-      const rNorm = 0.27 + Math.random() * 0.2;
-      const theta = Math.random() * Math.PI * 2;
-      return {
-        rNorm,
-        theta,
-        radius: 1.5 + Math.random() * 2.4,
-        alpha: 0.45 + Math.random() * 0.5,
-        grip: 0.55 + Math.random() * 0.85,
-        respawnCooldown: 0
-      };
-    }
-
-    function initSnowAndSparkles() {
-      cdSnowflakes.length = 0;
-      for (let i = 0; i < CD_SNOW_COUNT; i++) {
-        cdSnowflakes.push(createCdSnowflake());
-      }
-
-      twinkles.length = 0;
-      const sparkleCount = 26;
-      for (let i = 0; i < sparkleCount; i++) {
-        twinkles.push({
-          xRatio: Math.random(),
-          yRatio: Math.random(),
-          size: 1 + Math.random() * 1.8,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.8 + Math.random() * 1.4,
-          warm: Math.random() < 0.25
-        });
-      }
-    }
-
-    resizeCanvases();
-    initSnowAndSparkles();
-    window.addEventListener("resize", resizeCanvases);
 
     function getPointerAngle(clientX, clientY) {
       const rect = cdWrapper.getBoundingClientRect();
@@ -407,7 +331,7 @@
 
     cdWrapper.addEventListener("pointerdown", (e) => {
       isDragging = true;
-      angularVelocityDegPerSec = 0;
+      flickVelocity = 0;
       prevPointerAngle = getPointerAngle(e.clientX, e.clientY);
       cdWrapper.setPointerCapture(e.pointerId);
     });
@@ -417,7 +341,7 @@
       const currentAngle = getPointerAngle(e.clientX, e.clientY);
       const delta = normalizeDelta(currentAngle - prevPointerAngle);
       angle += delta;
-      angularVelocityDegPerSec = delta * 18;
+      flickVelocity = delta * 24;
       prevPointerAngle = currentAngle;
       cdDisc.style.transform = `rotate(${angle}deg)`;
     });
@@ -433,153 +357,25 @@
     cdWrapper.addEventListener("pointerup", stopDrag);
     cdWrapper.addEventListener("pointercancel", stopDrag);
 
-    function flingSnowFromCd(flake, discRadius, speedRadPerSec, discCenterX, discCenterY) {
-      const worldAngle = flake.theta + (angle * Math.PI) / 180;
-      const rPx = flake.rNorm * discRadius;
-      const startX = discCenterX + Math.cos(worldAngle) * rPx;
-      const startY = discCenterY + Math.sin(worldAngle) * rPx;
-
-      // Tangential velocity + outward centrifugal push
-      const tangentX = -Math.sin(worldAngle);
-      const tangentY = Math.cos(worldAngle);
-      const radialX = Math.cos(worldAngle);
-      const radialY = Math.sin(worldAngle);
-
-      const tangSpeed = Math.min(rPx * Math.abs(speedRadPerSec) * 0.45, 360);
-      const flingSpeed = Math.min(Math.abs(speedRadPerSec) * 28 + 38, 260) * flake.rNorm * 1.9;
-      const dirSign = speedRadPerSec >= 0 ? 1 : -1;
-
-      flungSnowflakes.push({
-        x: startX,
-        y: startY,
-        vx: tangentX * tangSpeed * dirSign + radialX * flingSpeed,
-        vy: tangentY * tangSpeed * dirSign + radialY * flingSpeed + 14,
-        radius: flake.radius,
-        alpha: flake.alpha,
-        life: 1,
-        settled: false
-      });
-
-      if (flungSnowflakes.length > 240) {
-        flungSnowflakes.shift();
-      }
-    }
-
-    function renderSnowAndBoard(now, dtSec) {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      boardCtx.clearRect(0, 0, w, h);
-
-      // Subtle New Year starlight twinkles on the board
-      for (const s of twinkles) {
-        const pulse = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(now * 0.0015 * s.speed + s.phase));
-        const x = s.xRatio * w;
-        const y = s.yRatio * h;
-        boardCtx.beginPath();
-        boardCtx.arc(x, y, s.size, 0, Math.PI * 2);
-        boardCtx.fillStyle = s.warm
-          ? `rgba(255, 224, 156, ${(0.22 * pulse).toFixed(3)})`
-          : `rgba(205, 226, 255, ${(0.22 * pulse).toFixed(3)})`;
-        boardCtx.fill();
-      }
-
-      const rect = cdDisc.getBoundingClientRect();
-      const discRadius = rect.width / 2;
-      const discCenterX = rect.left + discRadius;
-      const discCenterY = rect.top + discRadius;
-
-      const speedRadPerSec = (angularVelocityDegPerSec * Math.PI) / 180;
-      const absSpeed = Math.abs(speedRadPerSec);
-
-      // Update CD snow canvas
-      cdSnowCtx.clearRect(0, 0, rect.width, rect.height);
-
-      for (const flake of cdSnowflakes) {
-        if (flake.respawnCooldown > 0) {
-          flake.respawnCooldown -= dtSec;
-          if (flake.respawnCooldown <= 0 && !isTrackPlaying && absSpeed < 0.2) {
-            // Gently re-accumulate snow when stationary
-            const fresh = createCdSnowflake();
-            flake.rNorm = fresh.rNorm;
-            flake.theta = fresh.theta;
-            flake.radius = fresh.radius;
-            flake.alpha = fresh.alpha;
-            flake.grip = fresh.grip;
-          }
-          continue;
-        }
-
-        // Centrifugal fling chance increases with rotation speed and outer radius
-        const centrifugalForce = absSpeed * flake.rNorm * 1.45;
-        if (centrifugalForce > 0.65 / flake.grip) {
-          const flingChance = Math.min((centrifugalForce - 0.55) * dtSec * 3.2, 0.35);
-          if (Math.random() < flingChance) {
-            flingSnowFromCd(flake, discRadius, speedRadPerSec, discCenterX, discCenterY);
-            flake.respawnCooldown = 2.5 + Math.random() * 4.5;
-            continue;
-          }
-        }
-
-        const px = discRadius + Math.cos(flake.theta) * (flake.rNorm * discRadius);
-        const py = discRadius + Math.sin(flake.theta) * (flake.rNorm * discRadius);
-
-        cdSnowCtx.beginPath();
-        cdSnowCtx.arc(px, py, flake.radius, 0, Math.PI * 2);
-        cdSnowCtx.fillStyle = `rgba(244, 249, 255, ${flake.alpha.toFixed(2)})`;
-        cdSnowCtx.fill();
-      }
-
-      // Update & draw snow distributed onto the board behind the CD
-      for (let i = flungSnowflakes.length - 1; i >= 0; i--) {
-        const p = flungSnowflakes[i];
-
-        if (!p.settled) {
-          p.x += p.vx * dtSec;
-          p.y += p.vy * dtSec;
-          // Air drag + gentle downward drift as it settles onto the board
-          p.vx *= Math.pow(0.18, dtSec);
-          p.vy = p.vy * Math.pow(0.24, dtSec) + 12 * dtSec;
-
-          const speedSq = p.vx * p.vx + p.vy * p.vy;
-          if (speedSq < 95) {
-            p.settled = true;
-          }
-        } else {
-          // Slowly melt/fade on the board
-          p.life -= dtSec * 0.09;
-        }
-
-        if (p.life <= 0 || p.x < -20 || p.x > w + 20 || p.y < -20 || p.y > h + 20) {
-          flungSnowflakes.splice(i, 1);
-          continue;
-        }
-
-        const currentAlpha = Math.max(0, p.alpha * p.life);
-        boardCtx.beginPath();
-        boardCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        boardCtx.fillStyle = `rgba(232, 242, 255, ${currentAlpha.toFixed(2)})`;
-        boardCtx.fill();
-      }
-    }
-
     function animateDisc(now) {
       const dtSec = Math.min((now - lastFrameTime) / 1000, 0.05);
       lastFrameTime = now;
 
       if (!isDragging) {
-        if (Math.abs(angularVelocityDegPerSec) > 1.5) {
-          angle += angularVelocityDegPerSec * dtSec;
-          angularVelocityDegPerSec *= Math.pow(0.12, dtSec);
+        if (Math.abs(flickVelocity) > 0.5) {
+          angle += flickVelocity * dtSec;
+          flickVelocity *= Math.pow(0.15, dtSec);
         } else {
-          angularVelocityDegPerSec = isTrackPlaying ? AUTO_SPIN_DEG_PER_SEC : 0;
-          if (isTrackPlaying) {
-            angle += AUTO_SPIN_DEG_PER_SEC * dtSec;
-          }
+          flickVelocity = 0;
         }
+
+        if (isTrackPlaying) {
+          angle += AUTO_SPIN_DEG_PER_SEC * dtSec;
+        }
+
         cdDisc.style.transform = `rotate(${angle}deg)`;
       }
 
-      renderSnowAndBoard(now, dtSec);
       requestAnimationFrame(animateDisc);
     }
 
